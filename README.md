@@ -1,6 +1,11 @@
 # TunisAI 🌍
 
 > **Smart Tunisia Travel Companion** - An AI-powered travel planning system with RAG, eco-scoring, and sustainable itinerary generation.
+> ## 🖼️ Demo
+
+![Demo 1](Demo1.png)
+![Demo 2](Demo2.png)
+![Demo 3](Demo3.png)
 
 ## 🎯 Overview
 
