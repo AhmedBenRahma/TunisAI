@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TunisAI — Smart Tunisia Travel Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sand:     #f5edd8;
+  --sand2:    #e8d5b0;
+  --cream:    #fdf6e8;
+  --terra:    #c1440e;
+  --terra2:   #8b3008;
+  --gold:     #d4921a;
+  --gold2:    #f0b429;
+  --teal:     #0a7c7c;
+  --teal2:    #0fa8a8;
+  --green:    #2d7d3a;
+  --green2:   #3aa64d;
+  --navy:     #0d1f3c;
+  --navymid:  #1a3a6b;
+  --sky:      #1b7fbf;
+  --white:    #ffffff;
+  --gray:     #8a7b6a;
+  --darkgray: #3d3228;
+  --red:      #d63b2f;
+  --r:        14px;
+  --rs:       9px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--sand);min-height:100vh;overflow-x:hidden}
+
+/* ── BG ── */
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.dune{position:absolute;border-radius:60% 40% 0 0/80% 80% 0 0}
+.dune1{width:120%;height:300px;background:var(--terra2);bottom:-80px;left:-10%;opacity:.4}
+.dune2{width:100%;height:220px;background:var(--terra);bottom:-40px;left:0;opacity:.3}
+.dune3{width:80%;height:160px;background:var(--gold);bottom:0;left:10%;opacity:.15}
+.stars{position:absolute;top:0;left:0;width:100%;height:60%;background:radial-gradient(1px 1px at 10% 20%,rgba(240,180,41,.6) 0%,transparent 100%),radial-gradient(1px 1px at 30% 10%,rgba(240,180,41,.4) 0%,transparent 100%),radial-gradient(1px 1px at 60% 30%,rgba(240,180,41,.5) 0%,transparent 100%),radial-gradient(1px 1px at 80% 15%,rgba(240,180,41,.3) 0%,transparent 100%),radial-gradient(1px 1px at 50% 5%,rgba(255,255,255,.4) 0%,transparent 100%)}
+
+/* ── Layout ── */
+.wrapper{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ── Header ── */
+header{padding:24px 0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(212,146,26,.2)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-weight:800;font-size:1.6rem}
+.logo-ico{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--terra),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 0 20px rgba(193,68,14,.4)}
+.logo .gold{color:var(--gold2)}
+.badge{padding:4px 14px;border-radius:99px;border:1px solid rgba(212,146,26,.4);background:rgba(212,146,26,.1);font-size:.72rem;font-weight:500;letter-spacing:.08em;color:var(--gold2);text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+
+/* ── Hero ── */
+.hero{text-align:center;padding:48px 0 32px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--teal2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:28px;height:1px;background:var(--teal2);opacity:.5}
+.hero h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:16px}
+.hero h1 .gold{color:var(--gold2)}
+.hero h1 .terra{color:var(--terra)}
+.hero p{font-size:1.05rem;color:var(--sand2);max-width:560px;margin:0 auto 28px;line-height:1.7;font-weight:300}
+.theme-badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.theme-badge{padding:6px 16px;border-radius:99px;font-size:.78rem;font-weight:500;border:1px solid}
+.tb-tour{background:rgba(193,68,14,.15);border-color:rgba(193,68,14,.4);color:#e87a55}
+.tb-eco{background:rgba(45,125,58,.15);border-color:rgba(45,125,58,.4);color:#5cb86a}
+.tb-tech{background:rgba(27,127,191,.15);border-color:rgba(27,127,191,.4);color:#5aabdf}
+.tb-health{background:rgba(214,59,47,.15);border-color:rgba(214,59,47,.4);color:#e8706a}
+.hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+.stat-val{font-family:'Playfair Display',serif;font-weight:700;font-size:1.9rem;color:var(--gold2)}
+.stat-label{font-size:.75rem;color:var(--gray);margin-top:2px;letter-spacing:.05em}
+
+/* ── Main Grid ── */
+.main-grid{display:grid;grid-template-columns:1fr 380px;gap:20px;padding-bottom:60px}
+
+/* ── Map Panel ── */
+.map-panel{background:var(--navymid);border:1px solid rgba(212,146,26,.2);border-radius:var(--r);overflow:hidden;box-shadow:0 0 40px rgba(0,0,0,.4)}
+.map-header{padding:14px 18px;background:rgba(13,31,60,.8);border-bottom:1px solid rgba(212,146,26,.2);display:flex;align-items:center;justify-content:space-between}
+.map-header h3{font-family:'Playfair Display',serif;font-weight:700;font-size:.95rem;color:var(--sand)}
+.map-header p{font-size:.72rem;color:var(--gray)}
+.map-tabs{display:flex;gap:6px}
+.map-tab{padding:5px 14px;border-radius:99px;border:1px solid rgba(212,146,26,.3);background:transparent;color:var(--sand2);font-size:.72rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.map-tab.active,.map-tab:hover{background:rgba(212,146,26,.2);border-color:var(--gold);color:var(--gold2)}
+
+/* Tunisia SVG Map */
+.map-container{position:relative;background:linear-gradient(180deg,#1a3a6b 0%,#0d1f3c 100%);min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.map-container::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(212,146,26,.05) 0%,transparent 70%)}
+.tunisia-map{position:relative;width:260px;height:380px}
+.map-region{position:absolute;cursor:pointer;transition:all .3s;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:500;letter-spacing:.03em;text-align:center}
+.map-region:hover{transform:scale(1.08);z-index:10}
+.map-region.selected{z-index:10}
+
+/* Destination pins */
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:all .3s;z-index:5}
+.pin:hover{transform:scale(1.15)}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 10px currentColor}
+.pin-label{margin-top:3px;font-size:.6rem;color:var(--sand);white-space:nowrap;background:rgba(13,31,60,.8);padding:2px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace}
+.pin-eco{font-size:.55rem;padding:1px 4px;border-radius:99px;margin-top:1px;font-family:'JetBrains Mono',monospace}
+
+/* Destination cards below map */
+.dest-cards{padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dest-card{background:rgba(13,31,60,.7);border:1px solid rgba(212,146,26,.15);border-radius:var(--rs);padding:12px;cursor:pointer;transition:all .25s}
+.dest-card:hover,.dest-card.selected{border-color:var(--gold);background:rgba(212,146,26,.08)}
+.dest-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dest-name{font-size:.82rem;font-weight:500;color:var(--sand)}
+.eco-badge{padding:2px 7px;border-radius:99px;font-size:.62rem;font-family:'JetBrains Mono',monospace;font-weight:500}
+.eco-high{background:rgba(45,125,58,.25);color:#5cb86a;border:1px solid rgba(45,125,58,.4)}
+.eco-med{background:rgba(212,146,26,.2);color:var(--gold2);border:1px solid rgba(212,146,26,.4)}
+.eco-low{background:rgba(193,68,14,.2);color:#e87a55;border:1px solid rgba(193,68,14,.4)}
+.dest-region{font-size:.68rem;color:var(--gray);margin-bottom:6px}
+.eco-bar-wrap{display:flex;align-items:center;gap:6px}
+.eco-bar-label{font-size:.62rem;color:var(--gray);white-space:nowrap}
+.eco-bar-track{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.eco-bar-fill{height:100%;border-radius:99px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+
+/* ── Right Panel ── */
+.right-panel{display:flex;flex-direction:column;gap:16px}
+
+/* Chat widget */
+.chat-widget{background:var(--navymid);border:1px solid rgba(212,146,26,.2);border-radius:var(--r);overflow:hidden;flex:1;display:flex;flex-direction:column;max-height:420px;box-shadow:0 0 30px rgba(0,0,0,.3)}
+.chat-wh{padding:12px 16px;background:var(--terra2);display:flex;align-items:center;gap:8px}
+.chat-wh-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--gold));display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.chat-wh-info h4{font-size:.82rem;font-weight:600;color:var(--white)}
+.chat-wh-info p{font-size:.65rem;color:rgba(255,255,255,.7)}
+.chat-wh-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;margin-left:auto;box-shadow:0 0 6px #4ade80;animation:pdot 2s ease-in-out infinite}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.4}}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.chat-msgs::-webkit-scrollbar{width:3px}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(212,146,26,.3);border-radius:3px}
+.cmsg{display:flex;gap:8px;animation:slin .3s ease}
+@keyframes slin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.cmsg.user{flex-direction:row-reverse}
+.cmsg-av{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.75rem;margin-top:2px}
+.cmsg.bot .cmsg-av{background:linear-gradient(135deg,var(--terra2),var(--terra))}
+.cmsg.user .cmsg-av{background:var(--navymid);border:1px solid rgba(212,146,26,.3)}
+.cmsg-bub{max-width:80%;padding:9px 12px;border-radius:var(--rs);font-size:.82rem;line-height:1.55}
+.cmsg.bot .cmsg-bub{background:rgba(13,31,60,.8);border:1px solid rgba(212,146,26,.15);border-radius:3px var(--rs) var(--rs) var(--rs)}
+.cmsg.user .cmsg-bub{background:linear-gradient(135deg,var(--terra),var(--terra2));border-radius:var(--rs) 3px var(--rs) var(--rs);color:var(--white)}
+.typing-ind{display:flex;gap:4px;padding:2px}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.5;animation:tbounce 1.2s ease-in-out infinite}
+.tdot:nth-child(2){animation-delay:.2s}
+.tdot:nth-child(3){animation-delay:.4s}
+@keyframes tbounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.chat-inp-area{padding:10px 12px;background:rgba(13,31,60,.6);border-top:1px solid rgba(212,146,26,.15)}
+.quick-qs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.qq{padding:4px 10px;border-radius:99px;border:1px solid rgba(212,146,26,.25);background:transparent;color:var(--sand2);font-size:.65rem;cursor:pointer;transition:all .2s;font-family:inherit;white-space:nowrap}
+.qq:hover{background:rgba(212,146,26,.15);border-color:var(--gold);color:var(--gold2)}
+.inp-row{display:flex;gap:8px;align-items:flex-end}
+.inp-row textarea{flex:1;background:rgba(13,31,60,.8);border:1px solid rgba(212,146,26,.2);border-radius:var(--rs);color:var(--sand);padding:9px 12px;font-family:inherit;font-size:.82rem;resize:none;outline:none;line-height:1.4;transition:border-color .2s;min-height:38px;max-height:90px}
+.inp-row textarea:focus{border-color:var(--gold)}
+.inp-row textarea::placeholder{color:var(--gray)}
+.send-b{width:38px;height:38px;border-radius:var(--rs);background:linear-gradient(135deg,var(--terra),var(--gold));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;transition:all .2s;box-shadow:0 0 16px rgba(193,68,14,.4)}
+.send-b:hover{transform:scale(1.08)}
+.send-b:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* Itinerary card */
+.itin-card{background:var(--navymid);border:1px solid rgba(212,146,26,.2);border-radius:var(--r);padding:16px;box-shadow:0 0 20px rgba(0,0,0,.25)}
+.itin-title{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--sand);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.itin-day{margin-bottom:10px}
+.itin-day-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.day-num{width:22px;height:22px;border-radius:50%;background:var(--terra);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:var(--white);flex-shrink:0}
+.day-title{font-size:.78rem;font-weight:500;color:var(--gold2)}
+.itin-stops{display:flex;flex-direction:column;gap:4px;padding-left:30px}
+.stop{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--sand2)}
+.stop::before{content:'→';color:var(--terra);font-size:.65rem;flex-shrink:0}
+.stop-eco{padding:1px 5px;border-radius:99px;font-size:.58rem;font-family:'JetBrains Mono',monospace}
+
+/* Footer */
+footer{border-top:1px solid rgba(212,146,26,.15);padding:24px 0;text-align:center;color:var(--gray);font-size:.75rem}
+footer strong{color:var(--sand2)}
+footer a{color:var(--gold2);text-decoration:none}
+
+/* ── Responsive ── */
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}.dest-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.hero h1{font-size:2rem}.hero-stats{gap:24px}.dest-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="stars"></div>
+  <div class="dune dune1"></div>
+  <div class="dune dune2"></div>
+  <div class="dune dune3"></div>
+</div>
+
+<div class="wrapper">
+  <header>
+    <div class="logo">
+      <div class="logo-ico">🗺️</div>
+      Tunis<span class="gold">AI</span>
+    </div>
+    <span class="badge">Live Demo</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">AI Night Challenge 2026 — Open Challenge</div>
+    <h1>Your Intelligent<br/><span class="gold">Tunisia</span> <span class="terra">Travel</span> Companion</h1>
+    <p>One AI platform that personalizes itineraries, promotes eco-tourism, preserves cultural heritage, and keeps you safe — across all 24 Tunisian governorates.</p>
+    <div class="theme-badges">
+      <span class="theme-badge tb-tour">🏛️ Innovative Tourism</span>
+      <span class="theme-badge tb-eco">🌿 Environment</span>
+      <span class="theme-badge tb-tech">💡 Technology</span>
+      <span class="theme-badge tb-health">❤️ Healthcare</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-val">9M+</div><div class="stat-label">Tourists/Year</div></div>
+      <div class="stat"><div class="stat-val">24</div><div class="stat-label">Governorates</div></div>
+      <div class="stat"><div class="stat-val">8</div><div class="stat-label">Languages</div></div>
+      <div class="stat"><div class="stat-val">3,000+</div><div class="stat-label">Heritage Sites</div></div>
+    </div>
+  </section>
+
+  <div class="main-grid">
+
+    <!-- Map + Destinations -->
+    <div class="map-panel">
+      <div class="map-header">
+        <div>
+          <h3>🗺️ Smart Destination Discovery</h3>
+          <p>AI-powered eco-scoring · real-time crowd data</p>
+        </div>
+        <div class="map-tabs">
+          <button class="map-tab active" onclick="switchTab(this,'eco')">Eco Score</button>
+          <button class="map-tab" onclick="switchTab(this,'crowd')">Crowd Level</button>
+          <button class="map-tab" onclick="switchTab(this,'hidden')">Hidden Gems</button>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <!-- Simplified Tunisia visual representation -->
+        <div class="tunisia-map" id="tuniMap">
+          <!-- North Coast -->
+          <div class="map-region" style="left:60px;top:20px;width:120px;height:60px;background:rgba(10,124,124,.25);border:1px solid rgba(10,124,124,.4);color:#0fa8a8" onclick="selectRegion('north')" id="reg-north">
+            🏙️ North<br/><small>Tunis • Bizerte</small>
+          </div>
+          <!-- Cap Bon -->
+          <div class="map-region" style="left:140px;top:70px;width:80px;height:55px;background:rgba(45,125,58,.2);border:1px solid rgba(45,125,58,.4);color:#5cb86a" onclick="selectRegion('capbon')" id="reg-capbon">
+            🌊 Cap Bon
+          </div>
+          <!-- Sahel -->
+          <div class="map-region" style="left:100px;top:120px;width:90px;height:55px;background:rgba(212,146,26,.2);border:1px solid rgba(212,146,26,.4);color:#f0b429" onclick="selectRegion('sahel')" id="reg-sahel">
+            🏖️ Sahel<br/><small>Sousse • Monastir</small>
+          </div>
+          <!-- Kairouan -->
+          <div class="map-region" style="left:55px;top:135px;width:75px;height:55px;background:rgba(193,68,14,.2);border:1px solid rgba(193,68,14,.4);color:#e87a55" onclick="selectRegion('kairouan')" id="reg-kairouan">
+            🕌 Kairouan
+          </div>
+          <!-- Sfax -->
+          <div class="map-region" style="left:80px;top:200px;width:85px;height:55px;background:rgba(27,127,191,.2);border:1px solid rgba(27,127,191,.4);color:#5aabdf" onclick="selectRegion('sfax')" id="reg-sfax">
+            🏭 Sfax
+          </div>
+          <!-- Djerba -->
+          <div class="map-region" style="left:110px;top:270px;width:75px;height:50px;background:rgba(45,125,58,.25);border:1px solid rgba(45,125,58,.5);color:#5cb86a" onclick="selectRegion('djerba')" id="reg-djerba">
+            🌴 Djerba
+          </div>
+          <!-- Sahara -->
+          <div class="map-region" style="left:20px;top:240px;width:85px;height:100px;background:rgba(212,146,26,.15);border:1px solid rgba(212,146,26,.35);color:#f0b429" onclick="selectRegion('sahara')" id="reg-sahara">
+            🐪 Sahara<br/><small>Douz • Tozeur</small>
+          </div>
+
+          <!-- Destination pins -->
+          <div class="pin" style="left:85px;top:35px" onclick="selectDest('tunis')">
+            <div class="pin-dot" style="background:#0fa8a8;color:#0fa8a8"></div>
+            <div class="pin-label">Tunis</div>
+            <div class="pin-eco" style="background:rgba(212,146,26,.2);color:#f0b429">★ 6.2</div>
+          </div>
+          <div class="pin" style="left:165px;top:85px" onclick="selectDest('hammamet')">
+            <div class="pin-dot" style="background:#5cb86a;color:#5cb86a"></div>
+            <div class="pin-label">Hammamet</div>
+            <div class="pin-eco" style="background:rgba(45,125,58,.2);color:#5cb86a">★ 8.1</div>
+          </div>
+          <div class="pin" style="left:120px;top:140px" onclick="selectDest('sousse')">
+            <div class="pin-dot" style="background:#f0b429;color:#f0b429"></div>
+            <div class="pin-label">Sousse</div>
+            <div class="pin-eco" style="background:rgba(212,146,26,.2);color:#f0b429">★ 5.8</div>
+          </div>
+          <div class="pin" style="left:130px;top:285px" onclick="selectDest('djerba')">
+            <div class="pin-dot" style="background:#5cb86a;color:#5cb86a"></div>
+            <div class="pin-label">Djerba</div>
+            <div class="pin-eco" style="background:rgba(45,125,58,.2);color:#5cb86a">★ 8.7</div>
+          </div>
+          <div class="pin" style="left:35px;top:270px" onclick="selectDest('tozeur')">
+            <div class="pin-dot" style="background:#e87a55;color:#e87a55"></div>
+            <div class="pin-label">Tozeur</div>
+            <div class="pin-eco" style="background:rgba(193,68,14,.2);color:#e87a55">★ 9.2</div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div style="position:absolute;bottom:12px;right:12px;background:rgba(13,31,60,.85);border:1px solid rgba(212,146,26,.2);border-radius:8px;padding:10px;font-size:.65rem">
+          <div style="color:var(--sand2);margin-bottom:6px;font-weight:500">Eco Score</div>
+          <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px"><div style="width:8px;height:8px;border-radius:50%;background:#5cb86a"></div><span style="color:var(--gray)">8–10 Excellent</span></div>
+          <div style="display:flex;align-items:center;gap:5px;margin-bottom:3px"><div style="width:8px;height:8px;border-radius:50%;background:#f0b429"></div><span style="color:var(--gray)">5–7 Good</span></div>
+          <div style="display:flex;align-items:center;gap:5px"><div style="width:8px;height:8px;border-radius:50%;background:#e87a55"></div><span style="color:var(--gray)">1–4 Crowded</span></div>
+        </div>
+      </div>
+
+      <!-- Destination cards -->
+      <div class="dest-cards">
+        <div class="dest-card" id="dc-tozeur" onclick="selectDest('tozeur')">
+          <div class="dest-card-top">
+            <div class="dest-name">🐪 Tozeur</div>
+            <span class="eco-badge eco-high">ECO 9.2</span>
+          </div>
+          <div class="dest-region">Sahara — South-West</div>
+          <div class="eco-bar-wrap">
+            <div class="eco-bar-label">Eco</div>
+            <div class="eco-bar-track"><div class="eco-bar-fill" style="width:92%;background:#5cb86a"></div></div>
+          </div>
+        </div>
+        <div class="dest-card" id="dc-djerba" onclick="selectDest('djerba')">
+          <div class="dest-card-top">
+            <div class="dest-name">🌴 Djerba</div>
+            <span class="eco-badge eco-high">ECO 8.7</span>
+          </div>
+          <div class="dest-region">Island — South-East</div>
+          <div class="eco-bar-wrap">
+            <div class="eco-bar-label">Eco</div>
+            <div class="eco-bar-track"><div class="eco-bar-fill" style="width:87%;background:#5cb86a"></div></div>
+          </div>
+        </div>
+        <div class="dest-card" id="dc-hammamet" onclick="selectDest('hammamet')">
+          <div class="dest-card-top">
+            <div class="dest-name">🌊 Hammamet</div>
+            <span class="eco-badge eco-high">ECO 8.1</span>
+          </div>
+          <div class="dest-region">Cap Bon — North-East</div>
+          <div class="eco-bar-wrap">
+            <div class="eco-bar-label">Eco</div>
+            <div class="eco-bar-track"><div class="eco-bar-fill" style="width:81%;background:#5cb86a"></div></div>
+          </div>
+        </div>
+        <div class="dest-card" id="dc-kairouan" onclick="selectDest('kairouan')">
+          <div class="dest-card-top">
+            <div class="dest-name">🕌 Kairouan</div>
+            <span class="eco-badge eco-med">ECO 7.4</span>
+          </div>
+          <div class="dest-region">Centre — Religious Heritage</div>
+          <div class="eco-bar-wrap">
+            <div class="eco-bar-label">Eco</div>
+            <div class="eco-bar-track"><div class="eco-bar-fill" style="width:74%;background:#f0b429"></div></div>
+          </div>
+        </div>
+        <div class="dest-card" id="dc-sousse" onclick="selectDest('sousse')">
+          <div class="dest-card-top">
+            <div class="dest-name">🏖️ Sousse</div>
+            <span class="eco-badge eco-med">ECO 5.8</span>
+          </div>
+          <div class="dest-region">Sahel — East Coast</div>
+          <div class="eco-bar-wrap">
+            <div class="eco-bar-label">Eco</div>
+            <div class="eco-bar-track"><div class="eco-bar-fill" style="width:58%;background:#f0b429"></div></div>
+          </div>
+        </div>
+        <div class="dest-card" id="dc-tunis" onclick="selectDest('tunis')">
+          <div class="dest-card-top">
+            <div class="dest-name">🏙️ Tunis</div>
+            <span class="eco-badge eco-low">ECO 6.2</span>
+          </div>
+          <div class="dest-region">Capital — North</div>
+          <div class="eco-bar-wrap">
+            <div class="eco-bar-label">Eco</div>
+            <div class="eco-bar-track"><div class="eco-bar-fill" style="width:62%;background:#e87a55"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+
+      <!-- AI Chat -->
+      <div class="chat-widget">
+        <div class="chat-wh">
+          <div class="chat-wh-avatar">🤖</div>
+          <div class="chat-wh-info"><h4>TunisAI Guide</h4><p>Powered by GPT-4o-mini + RAG</p></div>
+          <div class="chat-wh-dot"></div>
+        </div>
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="cmsg bot">
+            <div class="cmsg-av">🤖</div>
+            <div class="cmsg-bub">
+              مرحباً! I'm TunisAI, your intelligent Tunisian travel guide.<br/><br/>
+              I can help you discover <strong>hidden gems</strong>, plan <strong>eco-friendly routes</strong>, and explore Tunisia's incredible cultural heritage.<br/><br/>
+              Where shall we begin? 🌍
+            </div>
+          </div>
+        </div>
+        <div class="chat-inp-area">
+          <div class="quick-qs">
+            <button class="qq" onclick="sendQ(this,'Best eco-friendly destinations?')">🌿 Eco spots</button>
+            <button class="qq" onclick="sendQ(this,'Plan a 5-day Sahara trip')">🐪 Sahara trip</button>
+            <button class="qq" onclick="sendQ(this,'Hidden gems in Tunisia?')">💎 Hidden gems</button>
+            <button class="qq" onclick="sendQ(this,'Cultural heritage sites?')">🏛️ Heritage</button>
+          </div>
+          <div class="inp-row">
+            <textarea id="chatIn" placeholder="Ask about destinations, itineraries, culture…" rows="1"
+              onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"
+              oninput="autoRes(this)"></textarea>
+            <button class="send-b" id="sendBtn" onclick="sendMsg()">➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Itinerary -->
+      <div class="itin-card">
+        <div class="itin-title">🗓️ AI-Generated Itinerary <span style="font-size:.7rem;color:var(--gray);font-family:'JetBrains Mono',monospace;margin-left:auto" id="itin-profile">Eco Traveler · 5 days</span></div>
+        <div id="itinContent">
+          <div class="itin-day">
+            <div class="itin-day-head">
+              <div class="day-num">1</div>
+              <div class="day-title">Tunis Medina & Carthage</div>
+            </div>
+            <div class="itin-stops">
+              <div class="stop">Bardo National Museum <span class="stop-eco eco-high" style="background:rgba(45,125,58,.2);color:#5cb86a">ECO ✓</span></div>
+              <div class="stop">Medina of Tunis (UNESCO)</div>
+              <div class="stop">Carthage ruins at sunset</div>
+            </div>
+          </div>
+          <div class="itin-day">
+            <div class="itin-day-head">
+              <div class="day-num">2</div>
+              <div class="day-title">Kairouan — Holy City</div>
+            </div>
+            <div class="itin-stops">
+              <div class="stop">Great Mosque of Kairouan</div>
+              <div class="stop">Medina souks & local crafts <span class="stop-eco" style="background:rgba(45,125,58,.2);color:#5cb86a">ECO ✓</span></div>
+            </div>
+          </div>
+          <div class="itin-day">
+            <div class="itin-day-head">
+              <div class="day-num">3–5</div>
+              <div class="day-title">Sahara Adventure — Tozeur</div>
+            </div>
+            <div class="itin-stops">
+              <div class="stop">Chott el-Djerid salt lake <span class="stop-eco" style="background:rgba(45,125,58,.2);color:#5cb86a">ECO ✓</span></div>
+              <div class="stop">Star Wars filming locations</div>
+              <div class="stop">Camel trek at dawn 🐪</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,146,26,.15);display:flex;gap:8px">
+          <button onclick="regenerateItin()" style="flex:1;padding:7px;border-radius:var(--rs);background:rgba(193,68,14,.15);border:1px solid rgba(193,68,14,.3);color:#e87a55;font-size:.75rem;cursor:pointer;font-family:inherit;transition:all .2s" onmouseover="this.style.background='rgba(193,68,14,.25)'" onmouseout="this.style.background='rgba(193,68,14,.15)'">🔄 Regenerate</button>
+          <button style="flex:1;padding:7px;border-radius:var(--rs);background:rgba(45,125,58,.15);border:1px solid rgba(45,125,58,.3);color:#5cb86a;font-size:.75rem;cursor:pointer;font-family:inherit;transition:all .2s" onmouseover="this.style.background='rgba(45,125,58,.25)'" onmouseout="this.style.background='rgba(45,125,58,.15)'">📥 Export PDF</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrapper">
+    <strong>TunisAI</strong> — Smart Tunisia Travel Companion ·
+    Built for <a href="#">AI Night Challenge 2026</a> · Open Challenge by ARSII · Prize: 3,000 DT
+  </div>
+</footer>
+
+<script>
+// ── Chat responses ────────────────────────────────────────────────────────────
+const RESPONSES = {
+  "Best eco-friendly destinations?": `🌿 <strong>Top Eco-Friendly Destinations in Tunisia:</strong><br/><br/>
+🥇 <strong>Tozeur</strong> (Eco Score: 9.2) — Saharan oasis town, low crowd density, authentic experience<br/>
+🥈 <strong>Djerba</strong> (Eco Score: 8.7) — Sustainable island tourism, traditional villages<br/>
+🥉 <strong>Hammamet</strong> (Eco Score: 8.1) — Jasmine gardens, less commercialized than Sousse<br/>
+🏅 <strong>Tabarka</strong> (Eco Score: 8.4) — Coral reefs, forests, UNESCO potential<br/><br/>
+I've updated the map with eco-score highlights! 🗺️`,
+
+  "Plan a 5-day Sahara trip": `🐪 <strong>Your 5-Day Sahara Adventure:</strong><br/><br/>
+<strong>Day 1</strong> — Fly/drive to Tozeur, check into eco-lodge<br/>
+<strong>Day 2</strong> — Chott el-Djerid salt lake at sunrise 🌅<br/>
+<strong>Day 3</strong> — Star Wars locations: Matmata caves, Mos Espa set<br/>
+<strong>Day 4</strong> — Camel trek into the Grand Erg Oriental<br/>
+<strong>Day 5</strong> — Douz market, oasis walk, depart<br/><br/>
+<em>Best time: October–March · Est. cost: 800–1,200 DT</em><br/><br/>
+✅ Itinerary updated on the right! 🗓️`,
+
+  "Hidden gems in Tunisia?": `💎 <strong>Tunisia's Hidden Gems (AI-discovered):</strong><br/><br/>
+🏰 <strong>Dougga</strong> — Best-preserved Roman city in Africa (only 1,200 visitors/month)<br/>
+🌊 <strong>Ain Draham</strong> — Mountain village with cork forests & waterfalls<br/>
+🏺 <strong>Sbeitla</strong> — Stunning Byzantine ruins, virtually tourist-free<br/>
+🐟 <strong>Zarzis</strong> — Authentic fishing village, incredible seafood<br/>
+🌸 <strong>Testour</strong> — Andalusian heritage village, annual music festival<br/><br/>
+These 5 destinations together receive less than <strong>3% of Tunisia's tourist traffic</strong> — yet rank in the top 20% for cultural richness! 🌍`,
+
+  "Cultural heritage sites?": `🏛️ <strong>Tunisia's UNESCO & Cultural Heritage:</strong><br/><br/>
+Tunisia has <strong>8 UNESCO World Heritage Sites</strong> — more per capita than most countries!<br/><br/>
+✨ <strong>Medina of Tunis</strong> — 3,000 buildings, medieval architecture<br/>
+⚓ <strong>Carthage</strong> — Ancient Phoenician/Roman capital<br/>
+🕌 <strong>Kairouan</strong> — 4th holiest city in Islam, magnificent mosque<br/>
+🏔️ <strong>El Jem</strong> — World's 3rd largest Roman amphitheater<br/>
+🌴 <strong>Ichkeul</strong> — Wetland biosphere, migratory birds<br/><br/>
+TunisAI has <strong>3,000+ sites</strong> in its knowledge base with full historical context in 8 languages! 📚`
+};
+
+const ITINS = {
+  "Plan a 5-day Sahara trip": {
+    profile: "Adventure · 5 days · Sahara",
+    days: [
+      { num:"1", title:"Arrive Tozeur", stops:[{t:"Eco-lodge check-in 🌴",e:true},{t:"Old Tozeur Medina walk"},{t:"Chebika mountain oasis",e:true}] },
+      { num:"2", title:"Chott el-Djerid", stops:[{t:"Salt lake at sunrise 🌅",e:true},{t:"Hazoua border oasis"},{t:"Traditional Berber dinner",e:true}] },
+      { num:"3", title:"Star Wars Locations", stops:[{t:"Matmata cave hotels 🎬"},{t:"Mos Espa film set"},{t:"Ksar Hadada fortified village",e:true}] },
+      { num:"4–5", title:"Grand Erg Oriental", stops:[{t:"Camel trek at dawn 🐪",e:true},{t:"Overnight desert camp"},{t:"Douz market & depart",e:true}] }
+    ]
+  }
+};
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let isBusy = false;
+let currentTab = 'eco';
+
+// ── Map ───────────────────────────────────────────────────────────────────────
+function selectRegion(id) {
+  document.querySelectorAll('.map-region').forEach(r => r.style.opacity = '0.6');
+  const el = document.getElementById('reg-' + id);
+  if (el) { el.style.opacity = '1'; el.style.transform = 'scale(1.05)'; }
+  setTimeout(() => document.querySelectorAll('.map-region').forEach(r => { r.style.opacity='1'; r.style.transform='scale(1)'; }), 1500);
+}
+
+function selectDest(id) {
+  document.querySelectorAll('.dest-card').forEach(c => c.classList.remove('selected'));
+  const el = document.getElementById('dc-' + id);
+  if (el) el.classList.add('selected');
+
+  const msgs = {
+    tozeur: "🐪 <strong>Tozeur</strong> is our top pick for eco-tourism! Saharan oasis, Star Wars locations, incredible sunsets over the salt flats. Eco Score: 9.2/10 — low crowd density, authentic local culture.",
+    djerba: "🌴 <strong>Djerba Island</strong> — Tunisia's paradise island! Ancient Jewish heritage, beautiful beaches, traditional crafts. Eco Score: 8.7/10. Best visited April–June.",
+    hammamet: "🌊 <strong>Hammamet</strong> — Jasmine city with stunning beaches. Less crowded than Sousse, beautiful medina. Eco Score: 8.1/10. Great for culture + beach combo.",
+    kairouan: "🕌 <strong>Kairouan</strong> — The Holy City, one of Islam's most sacred sites. The Great Mosque dates to 670 AD. Eco Score: 7.4/10. A must-see for cultural heritage.",
+    sousse: "🏖️ <strong>Sousse</strong> — Tunisia's Riviera! Beautiful medina (UNESCO), lively nightlife. Eco Score: 5.8/10 — popular but can get crowded in summer.",
+    tunis: "🏙️ <strong>Tunis</strong> — The capital! Stunning Medina (UNESCO), Bardo Museum, Carthage ruins nearby. Eco Score: 6.2/10. A great starting point for any Tunisia trip."
+  };
+  if (msgs[id]) appendBotMsg(msgs[id]);
+}
+
+function switchTab(btn, tab) {
+  document.querySelectorAll('.map-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  currentTab = tab;
+}
+
+// ── Chat ──────────────────────────────────────────────────────────────────────
+function autoRes(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+}
+
+function sendQ(btn, text) {
+  document.getElementById('chatIn').value = text;
+  sendMsg();
+}
+
+async function sendMsg() {
+  if (isBusy) return;
+  const inp = document.getElementById('chatIn');
+  const text = inp.value.trim();
+  if (!text) return;
+
+  isBusy = true;
+  document.getElementById('sendBtn').disabled = true;
+  inp.value = '';
+  inp.style.height = 'auto';
+
+  appendUserMsg(text);
+  const tid = appendTyping();
+  scrollBot();
+
+  await new Promise(r => setTimeout(r, 800 + Math.random() * 700));
+  removeTyping(tid);
+
+  const resp = getResponse(text);
+  appendBotMsg(resp);
+
+  // Update itinerary if applicable
+  const key = Object.keys(ITINS).find(k => text.toLowerCase().includes('sahara') || text.toLowerCase().includes('5-day') || text === k);
+  if (key) updateItin(ITINS[key]);
+
+  scrollBot();
+  isBusy = false;
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function getResponse(text) {
+  const t = text.toLowerCase();
+  if (t.includes('eco') || t.includes('green') || t.includes('sustainable')) return RESPONSES["Best eco-friendly destinations?"];
+  if (t.includes('sahara') || t.includes('tozeur') || t.includes('desert') || t.includes('5-day') || t.includes('5 day')) return RESPONSES["Plan a 5-day Sahara trip"];
+  if (t.includes('hidden') || t.includes('gem') || t.includes('secret') || t.includes('unknown')) return RESPONSES["Hidden gems in Tunisia?"];
+  if (t.includes('herit') || t.includes('culture') || t.includes('unesco') || t.includes('histor') || t.includes('museum')) return RESPONSES["Cultural heritage sites?"];
+  return `🌍 Great question! TunisAI has deep knowledge of all 24 Tunisian governorates.<br/><br/>
+Try asking me about <strong>eco destinations</strong>, a <strong>Sahara trip itinerary</strong>, <strong>hidden gems</strong>, or <strong>cultural heritage sites</strong>.<br/><br/>
+I can also generate personalized day-by-day itineraries based on your budget, interests & travel style! 🗺️`;
+}
+
+function appendUserMsg(text) {
+  const c = document.getElementById('chatMsgs');
+  c.insertAdjacentHTML('beforeend', `<div class="cmsg user"><div class="cmsg-av">👤</div><div class="cmsg-bub">${esc(text)}</div></div>`);
+}
+
+function appendBotMsg(html) {
+  const c = document.getElementById('chatMsgs');
+  c.insertAdjacentHTML('beforeend', `<div class="cmsg bot"><div class="cmsg-av">🤖</div><div class="cmsg-bub">${html}</div></div>`);
+  scrollBot();
+}
+
+function appendTyping() {
+  const id = 'typ-' + Date.now();
+  const c = document.getElementById('chatMsgs');
+  c.insertAdjacentHTML('beforeend', `<div class="cmsg bot" id="${id}"><div class="cmsg-av">🤖</div><div class="cmsg-bub"><div class="typing-ind"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div></div></div>`);
+  return id;
+}
+
+function removeTyping(id) { const el=document.getElementById(id); if(el) el.remove(); }
+function scrollBot() { const c=document.getElementById('chatMsgs'); c.scrollTo({top:c.scrollHeight,behavior:'smooth'}); }
+function esc(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ── Itinerary ─────────────────────────────────────────────────────────────────
+function updateItin(data) {
+  document.getElementById('itin-profile').textContent = data.profile;
+  const c = document.getElementById('itinContent');
+  c.innerHTML = data.days.map(d => `
+    <div class="itin-day">
+      <div class="itin-day-head">
+        <div class="day-num">${d.num}</div>
+        <div class="day-title">${d.title}</div>
+      </div>
+      <div class="itin-stops">
+        ${d.stops.map(s => `<div class="stop">${s.t}${s.e ? '<span class="stop-eco" style="background:rgba(45,125,58,.2);color:#5cb86a;padding:1px 5px;border-radius:99px;font-size:.58rem;font-family:\'JetBrains Mono\',monospace;margin-left:4px">ECO ✓</span>' : ''}</div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+const REGEN_ITINS = [
+  { profile:"Culture & History · 4 days", days:[
+    {num:"1",title:"Tunis & Carthage",stops:[{t:"Medina of Tunis (UNESCO) 🕌",e:true},{t:"Carthage ruins & Tophet"},{t:"Sidi Bou Said blue village",e:true}]},
+    {num:"2",title:"Dougga Roman City",stops:[{t:"Dougga theatre & temples",e:true},{t:"Bulla Regia underground villas"},{t:"Thibar wine estate"}]},
+    {num:"3",title:"Kairouan",stops:[{t:"Great Mosque (7th century)",e:true},{t:"Aghlabid Basins"},{t:"Carpet weaving workshops",e:true}]},
+    {num:"4",title:"El Jem",stops:[{t:"Roman Amphitheatre (3rd century)",e:true},{t:"El Jem Archaeological Museum"},{t:"Return via Sousse medina"}]}
+  ]},
+  { profile:"Beach & Relaxation · 6 days", days:[
+    {num:"1–2",title:"Hammamet",stops:[{t:"Jasmine beaches 🌸",e:true},{t:"Hammamet Medina walls"},{t:"Cap Bon peninsula drive",e:true}]},
+    {num:"3–4",title:"Djerba Island",stops:[{t:"Houmt Souk market",e:true},{t:"El Ghriba Synagogue"},{t:"Flamingo beach at Ras Rmel",e:true}]},
+    {num:"5–6",title:"Zarzis",stops:[{t:"Authentic fishing village",e:true},{t:"Olive oil farms visit",e:true},{t:"Seafood dinner on the pier"}]}
+  ]}
+];
+let regenIdx = 0;
+
+function regenerateItin() {
+  const itin = REGEN_ITINS[regenIdx % REGEN_ITINS.length];
+  regenIdx++;
+  updateItin(itin);
+  appendBotMsg(`🔄 Itinerary regenerated! Now showing: <strong>${itin.profile}</strong>. Click regenerate again for another option!`);
+}
+
+// ── Eco bars animate on load ──────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.eco-bar-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0%';
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = w; }));
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+# ================================================================
+# Python
+# ================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ================================================================
+# Virtual Environments
+# ================================================================
+.venv
+venv/
+ENV/
+env/
+.virtualenv
+.env
+env.bak
+venv.bak
+
+# ================================================================
+# IDE
+# ================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+
+# ================================================================
+# Testing
+# ================================================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+
+# ================================================================
+# Application-Specific
+# ================================================================
+
+# Vector store and indexes (auto-generated)
+data/vectorstore/
+data/vectorstore/*
+!data/vectorstore/.gitkeep
+
+# Logs
+logs/
+logs/*
+!logs/.gitkeep
+*.log
+
+# Environment variables (sensitive)
+.env
+.env.local
+.env.*.local
+
+# API Keys and secrets
+**/secrets/
+**/secret.txt
+
+# Temporary files
+*.tmp
+temp/
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ================================================================
+# Docker
+# ================================================================
+.dockerignore
+docker-compose.override.yml
+
+# ================================================================
+# Database files
+# ================================================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ================================================================
+# IntelliJ/PyCharm
+# ================================================================
+*.iml
+.iml
+.idea/
+*.iws
+*.ipr
+
+# ================================================================
+# VS Code specific
+# ================================================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# ================================================================
+# OS-specific
+# ================================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# ================================================================
+# Node modules (if frontend bundling is added)
+# ================================================================
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ================================================================
+# Keep necessary directories with .gitkeep
+# ================================================================
+!.gitkeep

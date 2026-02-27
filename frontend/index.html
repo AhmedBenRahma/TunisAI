@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TunisAI - Smart Tunisia Travel Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0d1f3c 0%, #1a2a4d 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(13, 31, 60, 0.95);
+            border-bottom: 2px solid #d4921a;
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #d4921a, #c1440e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav button {
+            background: none;
+            border: 1px solid #d4921a;
+            color: #fff;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: #d4921a;
+            color: #0d1f3c;
+        }
+
+        nav button.active {
+            background: #d4921a;
+            color: #0d1f3c;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, transparent, rgba(212, 146, 26, 0.1));
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #d4921a;
+            margin-bottom: 2rem;
+        }
+
+        .theme-badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #d4921a, #c1440e);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .destination-card {
+            background: rgba(26, 42, 77, 0.7);
+            border: 1px solid #d4921a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            border-color: #c1440e;
+            box-shadow: 0 10px 30px rgba(212, 146, 26, 0.2);
+        }
+
+        .destination-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #d4921a;
+        }
+
+        .destination-region {
+            color: #a0c4ff;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .eco-score-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .eco-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .eco-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c1440e, #d4921a);
+            border-radius: 4px;
+        }
+
+        .eco-number {
+            color: #d4921a;
+            font-weight: bold;
+            min-width: 30px;
+        }
+
+        .category-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(212, 146, 26, 0.2);
+            border: 1px solid #d4921a;
+            color: #d4921a;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .plan-button {
+            width: 100%;
+            background: linear-gradient(135deg, #d4921a, #c1440e);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .plan-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(212, 146, 26, 0.3);
+        }
+
+        .chat-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .chat-panel {
+            background: rgba(26, 42, 77, 0.7);
+            border: 1px solid #d4921a;
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #d4921a;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            max-height: 400px;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 4px;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message.user {
+            background: rgba(212, 146, 26, 0.2);
+            border-left: 3px solid #d4921a;
+            text-align: right;
+        }
+
+        .message.ai {
+            background: rgba(193, 68, 14, 0.2);
+            border-left: 3px solid #c1440e;
+            text-align: left;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #d4921a;
+            color: #fff;
+            padding: 0.75rem;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .chat-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .chat-send-btn {
+            background: linear-gradient(135deg, #d4921a, #c1440e);
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .quick-questions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-btn {
+            background: rgba(212, 146, 26, 0.2);
+            border: 1px solid #d4921a;
+            color: #d4921a;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: rgba(212, 146, 26, 0.4);
+        }
+
+        .sources {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(212, 146, 26, 0.3);
+        }
+
+        .source-chip {
+            display: inline-block;
+            background: rgba(212, 146, 26, 0.2);
+            border: 1px solid #d4921a;
+            color: #d4921a;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .confidence-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .confidence-bar {
+            width: 100px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .confidence-high .confidence-fill {
+            background: #00aa00;
+        }
+
+        .confidence-medium .confidence-fill {
+            background: #ffaa00;
+        }
+
+        .confidence-low .confidence-fill {
+            background: #aa0000;
+        }
+
+        .itinerary-form {
+            background: rgba(26, 42, 77, 0.7);
+            border: 1px solid #d4921a;
+            border-radius: 8px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            margin: 3rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #d4921a;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #d4921a;
+            color: #fff;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #d4921a;
+        }
+
+        .slider-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            cursor: pointer;
+            accent-color: #d4921a;
+        }
+
+        .slider-value {
+            min-width: 50px;
+            text-align: right;
+            color: #d4921a;
+            font-weight: bold;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            cursor: pointer;
+            border: 1px solid #d4921a;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #d4921a;
+        }
+
+        .toggle-knob {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active .toggle-knob {
+            left: 24px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #d4921a, #c1440e);
+            color: #fff;
+            border: none;
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .generate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(212, 146, 26, 0.3);
+        }
+
+        .itinerary-result {
+            background: rgba(26, 42, 77, 0.7);
+            border: 1px solid #d4921a;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .itinerary-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #d4921a;
+        }
+
+        .itinerary-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .meta-item {
+            background: rgba(212, 146, 26, 0.1);
+            border: 1px solid #d4921a;
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .meta-label {
+            color: #a0c4ff;
+            font-size: 0.85rem;
+        }
+
+        .meta-value {
+            color: #d4921a;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-top: 0.25rem;
+        }
+
+        .day-plan {
+            margin-bottom: 2rem;
+            border-left: 4px solid #d4921a;
+            padding-left: 1.5rem;
+        }
+
+        .day-header {
+            background: rgba(212, 146, 26, 0.2);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .day-number {
+            font-size: 0.9rem;
+            color: #a0c4ff;
+        }
+
+        .day-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #d4921a;
+            margin: 0.25rem 0;
+        }
+
+        .stop {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            border-left: 3px solid #c1440e;
+        }
+
+        .stop-name {
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .stop-info {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #a0c4ff;
+            flex-wrap: wrap;
+        }
+
+        .stop-description {
+            margin-top: 0.5rem;
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .stop-tips {
+            margin-top: 0.75rem;
+            padding: 0.5rem 0;
+            border-top: 1px solid rgba(212, 146, 26, 0.2);
+        }
+
+        .tips-label {
+            color: #d4921a;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .tips-list {
+            list-style: none;
+            margin-top: 0.25rem;
+        }
+
+        .tips-list li {
+            color: #a0c4ff;
+            font-size: 0.85rem;
+            margin-left: 1rem;
+        }
+
+        .tips-list li:before {
+            content: "→ ";
+            color: #d4921a;
+            font-weight: bold;
+        }
+
+        .accommodation {
+            background: rgba(193, 68, 14, 0.2);
+            padding: 0.75rem;
+            border-radius: 4px;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            border-left: 3px solid #c1440e;
+        }
+
+        .accommodation-label {
+            color: #c1440e;
+            font-weight: 600;
+        }
+
+        .eco-section {
+            background: rgba(0, 170, 0, 0.15);
+            border: 1px solid rgba(0, 170, 0, 0.3);
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .eco-section h3 {
+            color: #00aa00;
+            margin-bottom: 0.5rem;
+        }
+
+        .eco-tips-list {
+            list-style: none;
+        }
+
+        .eco-tips-list li {
+            color: #a0c4ff;
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .eco-tips-list li:before {
+            content: "♻ ";
+            margin-left: -1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 3px solid rgba(212, 146, 26, 0.2);
+            border-top: 3px solid #d4921a;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            background: rgba(13, 31, 60, 0.95);
+            border-top: 2px solid #d4921a;
+            padding: 2rem 0;
+            text-align: center;
+            color: #a0c4ff;
+            margin-top: 4rem;
+        }
+
+        .footer-text {
+            margin-bottom: 0.5rem;
+        }
+
+        .api-status {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .api-status.healthy {
+            background: rgba(0, 170, 0, 0.2);
+            border: 1px solid #00aa00;
+            color: #00aa00;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+        }
+
+        .api-status.degraded {
+            background: rgba(255, 170, 0, 0.2);
+            border: 1px solid #ffaa00;
+            color: #ffaa00;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 1200px) {
+            .destinations-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .chat-container {
+                grid-template-columns: 1fr;
+            }
+
+            .itinerary-meta {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+                flex-direction: column;
+                width: 100%;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .theme-badges {
+                flex-direction: column;
+            }
+
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .itinerary-meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🇹🇳 TunisAI</div>
+            <nav>
+                <button class="nav-btn active" data-section="destinations">Destinations</button>
+                <button class="nav-btn" data-section="chat">Chat</button>
+                <button class="nav-btn" data-section="itinerary">Itinerary</button>
+                <button class="nav-btn" data-section="eco">Eco</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero">
+            <h1>Discover Tunisia</h1>
+            <p>Your AI-powered travel companion for sustainable adventures</p>
+            <div class="theme-badges">
+                <div class="badge">🏛️ Tourism</div>
+                <div class="badge">🌍 Environment</div>
+                <div class="badge">🤖 Technology</div>
+                <div class="badge">⚕️ Healthcare</div>
+            </div>
+        </div>
+
+        <!-- DESTINATIONS SECTION -->
+        <section id="destinations" class="section active">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin: 2rem 0 1rem 0; color: #d4921a;">Explore Destinations</h2>
+            <p style="color: #a0c4ff; margin-bottom: 2rem;">Browse Tunisia's 12 premier destinations with eco-scores and practical information</p>
+            <div id="destinations-grid" class="destinations-grid"></div>
+        </section>
+
+        <!-- CHAT SECTION -->
+        <section id="chat" class="section">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin: 2rem 0 1rem 0; color: #d4921a;">AI Chat Assistant</h2>
+            <p style="color: #a0c4ff; margin-bottom: 2rem;">Ask me anything about Tunisia travel, attractions, and eco-friendly tips</p>
+            
+            <div class="chat-container">
+                <div class="chat-panel">
+                    <div class="chat-header">💬 Chat with TunisAI</div>
+                    
+                    <div class="quick-questions">
+                        <button class="quick-btn" onclick="askQuestion('What are the best eco-friendly destinations in Tunisia?')">Eco Spots</button>
+                        <button class="quick-btn" onclick="askQuestion('Tell me about the Sahara and desert experiences')">Sahara</button>
+                        <button class="quick-btn" onclick="askQuestion('What are hidden gems in Tunisia?')">Hidden Gems</button>
+                        <button class="quick-btn" onclick="askQuestion('Tell me about UNESCO heritage sites')">Heritage</button>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages"></div>
+
+                    <div class="chat-input-group">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Ask about Tunisia...">
+                        <button class="chat-send-btn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+
+                <div class="chat-panel">
+                    <div class="chat-header">📊 Response Analysis</div>
+                    <div id="response-analysis" style="color: #a0c4ff; font-size: 0.95rem;">
+                        <p style="margin-bottom: 1rem;">Response details will appear here after you send a message.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ITINERARY SECTION -->
+        <section id="itinerary" class="section">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin: 2rem 0 1rem 0; color: #d4921a;">Itinerary Generator</h2>
+            <p style="color: #a0c4ff; margin-bottom: 2rem;">Create a personalized travel plan based on your preferences</p>
+
+            <div class="itinerary-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <div class="form-group">
+                            <label>🎯 Interests (Select multiple)</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="int-history" name="interests" value="history">
+                                    <label for="int-history" style="margin: 0;">History</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="int-beach" name="interests" value="beach">
+                                    <label for="int-beach" style="margin: 0;">Beach</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="int-food" name="interests" value="food">
+                                    <label for="int-food" style="margin: 0;">Food</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="int-adventure" name="interests" value="adventure">
+                                    <label for="int-adventure" style="margin: 0;">Adventure</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="int-nature" name="interests" value="nature">
+                                    <label for="int-nature" style="margin: 0;">Nature</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="int-culture" name="interests" value="culture">
+                                    <label for="int-culture" style="margin: 0;">Culture</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>💰 Budget Level</label>
+                            <select id="budget">
+                                <option value="budget">Budget</option>
+                                <option value="mid-range">Mid-range</option>
+                                <option value="luxury">Luxury</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🚗 Mobility</label>
+                            <select id="mobility">
+                                <option value="full">Full mobility</option>
+                                <option value="limited">Limited mobility</option>
+                                <option value="wheelchair">Wheelchair accessible</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label>📅 Duration</label>
+                            <div class="slider-container">
+                                <input type="range" id="duration" min="1" max="14" value="7">
+                                <div class="slider-value"><span id="duration-value">7</span> days</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🌍 Eco-Friendly Priority</label>
+                            <div style="display: flex; gap: 1rem; align-items: center;">
+                                <div class="toggle-switch active" id="eco-toggle">
+                                    <div class="toggle-knob"></div>
+                                </div>
+                                <span id="eco-status">Enabled</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📍 Start City</label>
+                            <input type="text" id="start-city" value="Tunis">
+                        </div>
+
+                        <button class="generate-btn" onclick="generateItinerary()">Generate My Itinerary</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="itinerary-result" style="display: none;"></div>
+        </section>
+
+        <!-- ECO SECTION -->
+        <section id="eco" class="section">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin: 2rem 0 1rem 0; color: #d4921a;">Eco Scoring</h2>
+            <p style="color: #a0c4ff; margin-bottom: 2rem;">Learn about sustainability and eco-friendliness scores for each destination</p>
+
+            <div class="itinerary-form">
+                <div class="form-group">
+                    <label>Select a Destination</label>
+                    <select id="eco-destination">
+                        <option value="">Choose a destination...</option>
+                        <option value="Tunis">Tunis</option>
+                        <option value="Hammamet">Hammamet</option>
+                        <option value="Sousse">Sousse</option>
+                        <option value="Kairouan">Kairouan</option>
+                        <option value="Sfax">Sfax</option>
+                        <option value="Djerba">Djerba</option>
+                        <option value="Tozeur">Tozeur</option>
+                        <option value="Douz">Douz</option>
+                        <option value="Tabarka">Tabarka</option>
+                        <option value="Dougga">Dougga</option>
+                        <option value="El Jem">El Jem</option>
+                        <option value="Ain Draham">Ain Draham</option>
+                    </select>
+                </div>
+                <button class="generate-btn" onclick="getEcoScore()" style="width: auto; display: inline-block; margin-top: 1rem;">Get Eco Score</button>
+            </div>
+
+            <div id="eco-result" style="display: none; margin-top: 2rem;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">TunisAI - Smart Tunisia Travel Companion 🌍</p>
+            <p class="footer-text">Powered by LangChain + OpenAI + FAISS</p>
+            <div class="api-status" id="api-status">Checking...</div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            setupEventListeners();
+            loadDestinations();
+            checkApiStatus();
+            setupDurationSlider();
+            setupEcoToggle();
+        });
+
+        function setupEventListeners() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                    const section = document.getElementById(e.target.dataset.section);
+                    if (section) section.classList.add('active');
+                });
+            });
+
+            document.getElementById('chat-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+        }
+
+        function setupDurationSlider() {
+            document.getElementById('duration').addEventListener('input', (e) => {
+                document.getElementById('duration-value').textContent = e.target.value;
+            });
+        }
+
+        function setupEcoToggle() {
+            document.getElementById('eco-toggle').addEventListener('click', function() {
+                this.classList.toggle('active');
+                document.getElementById('eco-status').textContent = 
+                    this.classList.contains('active') ? 'Enabled' : 'Disabled';
+            });
+        }
+
+        // ==================== DESTINATIONS ====================
+        async function loadDestinations() {
+            try {
+                const response = await fetch(`${API_BASE}/api/destinations`);
+                const data = await response.json();
+                
+                const grid = document.getElementById('destinations-grid');
+                grid.innerHTML = '';
+
+                data.destinations.forEach(dest => {
+                    const card = document.createElement('div');
+                    card.className = 'destination-card';
+                    card.innerHTML = `
+                        <h3>${dest.name}</h3>
+                        <p class="destination-region">${dest.region}</p>
+                        
+                        <div class="eco-score-bar">
+                            <div class="eco-bar">
+                                <div class="eco-fill" style="width: ${(dest.eco_score / 10) * 100}%"></div>
+                            </div>
+                            <div class="eco-number">${dest.eco_score.toFixed(1)}</div>
+                        </div>
+
+                        <div class="category-tags">
+                            ${dest.category_tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+
+                        <p style="font-size: 0.9rem; color: #a0c4ff; margin: 0.75rem 0;">
+                            ${dest.highlights?.slice(0, 2).join(' • ') || 'Explore this destination'}
+                        </p>
+
+                        <button class="plan-button" onclick="planTrip('${dest.id}')">📍 Plan Trip</button>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Failed to load destinations:', error);
+            }
+        }
+
+        // ==================== CHAT ====================
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chat-messages');
+            
+            // Add user message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = message;
+            messagesDiv.appendChild(userMsg);
+            
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+            // Show loading
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'message ai loading';
+            loadingMsg.innerHTML = '<div class="spinner"></div>';
+            messagesDiv.appendChild(loadingMsg);
+
+            try {
+                const response = await fetch(`${API_BASE}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: 'web_session',
+                        language: 'en'
+                    })
+                });
+
+                const data = await response.json();
+                loadingMsg.remove();
+
+                // Add AI response
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                aiMsg.innerHTML = `
+                    <p>${data.answer}</p>
+                    ${data.eco_tip ? `<p style="margin-top: 0.5rem; font-style: italic; color: #00aa00;">💚 ${data.eco_tip}</p>` : ''}
+                    ${data.sources?.length > 0 ? `
+                        <div class="sources">
+                            <strong style="color: #d4921a;">Sources:</strong>
+                            ${data.sources.map(s => `<span class="source-chip">${s.file}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    ${data.suggested_destinations?.length > 0 ? `
+                        <div style="margin-top: 0.5rem;">
+                            <strong style="color: #d4921a;">Suggested:</strong>
+                            ${data.suggested_destinations.map(d => `<span class="source-chip">${d}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                `;
+                messagesDiv.appendChild(aiMsg);
+
+                // Update analysis panel
+                const confidenceClass = data.confidence >= 0.7 ? 'confidence-high' : 
+                                       data.confidence >= 0.4 ? 'confidence-medium' : 'confidence-low';
+                document.getElementById('response-analysis').innerHTML = `
+                    <div class="confidence-indicator ${confidenceClass}">
+                        <span>Confidence:</span>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: ${data.confidence * 100}%"></div>
+                        </div>
+                        <span>${Math.round(data.confidence * 100)}%</span>
+                    </div>
+                    <p style="margin-top: 1rem;"><strong>Sources used:</strong> ${data.sources?.length || 0}</p>
+                    ${data.sources?.length > 0 ? `
+                        <div style="margin-top: 0.5rem;">
+                            ${data.sources.map(s => `
+                                <div style="margin: 0.5rem 0; padding: 0.5rem; background: rgba(212, 146, 26, 0.1); border-radius: 4px;">
+                                    <strong>${s.destination || 'General'}</strong> (${s.file})<br/>
+                                    <small>${s.excerpt.substring(0, 100)}...</small>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                `;
+
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            } catch (error) {
+                loadingMsg.remove();
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'message ai';
+                errorMsg.textContent = 'Sorry, I encountered an error. Please try again.';
+                messagesDiv.appendChild(errorMsg);
+            }
+        }
+
+        function askQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+            document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== ITINERARY ====================
+        async function generateItinerary() {
+            const interests = Array.from(document.querySelectorAll('input[name="interests"]:checked'))
+                .map(cb => cb.value);
+            
+            if (interests.length === 0) {
+                alert('Please select at least one interest');
+                return;
+            }
+
+            const profile = {
+                interests: interests,
+                budget: document.getElementById('budget').value,
+                duration_days: parseInt(document.getElementById('duration').value),
+                eco_priority: document.getElementById('eco-toggle').classList.contains('active'),
+                mobility: document.getElementById('mobility').value,
+                start_city: document.getElementById('start-city').value,
+                languages: ['en']
+            };
+
+            const resultDiv = document.getElementById('itinerary-result');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Generating your personalized itinerary...</p></div>';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/itinerary/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(profile)
+                });
+
+                const itinerary = await response.json();
+
+                resultDiv.innerHTML = `
+                    <div class="itinerary-result">
+                        <h2 class="itinerary-title">${itinerary.title}</h2>
+                        
+                        <div class="itinerary-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Duration</div>
+                                <div class="meta-value">${itinerary.duration_days} days</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Budget</div>
+                                <div class="meta-value">${itinerary.total_budget_estimate}</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Eco Score</div>
+                                <div class="meta-value">${itinerary.eco_score_average.toFixed(1)}/10</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Best Season</div>
+                                <div class="meta-value">${itinerary.best_season}</div>
+                            </div>
+                        </div>
+
+                        ${itinerary.days.map(day => `
+                            <div class="day-plan">
+                                <div class="day-header">
+                                    <div class="day-number">Day ${day.day_number} / ${itinerary.duration_days}</div>
+                                    <div class="day-title">${day.title}</div>
+                                </div>
+
+                                ${day.stops.map(stop => `
+                                    <div class="stop">
+                                        <div class="stop-name">📍 ${stop.name}</div>
+                                        <div class="stop-info">
+                                            <span>⏱️ ${stop.duration_hours}h</span>
+                                            <span>♻️ Eco: ${stop.eco_score.toFixed(1)}/10</span>
+                                            <span>🏷️ ${stop.category}</span>
+                                        </div>
+                                        <div class="stop-description">${stop.description}</div>
+                                        ${stop.tips?.length > 0 ? `
+                                            <div class="stop-tips">
+                                                <div class="tips-label">💡 Tips:</div>
+                                                <ul class="tips-list">
+                                                    ${stop.tips.map(tip => `<li>${tip}</li>`).join('')}
+                                                </ul>
+                                            </div>
+                                        ` : ''}
+                                        ${stop.transport_to_next ? `
+                                            <div style="margin-top: 0.5rem; color: #a0c4ff; font-size: 0.85rem;">
+                                                🚗 Next: ${stop.transport_to_next}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+
+                                ${day.accommodation_suggestion ? `
+                                    <div class="accommodation">
+                                        <div class="accommodation-label">🏨 Accommodation</div>
+                                        ${day.accommodation_suggestion}
+                                    </div>
+                                ` : ''}
+
+                                ${day.daily_budget_estimate ? `
+                                    <div style="margin-top: 0.75rem; color: #d4921a; font-size: 0.9rem;">
+                                        💰 Daily budget: ${day.daily_budget_estimate}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+
+                        ${itinerary.sustainability_notes?.length > 0 ? `
+                            <div class="eco-section">
+                                <h3>♻️ Sustainability Tips</h3>
+                                <ul class="eco-tips-list">
+                                    ${itinerary.sustainability_notes.map(note => `<li>${note}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+
+                        ${itinerary.packing_tips?.length > 0 ? `
+                            <div style="margin-top: 1.5rem;">
+                                <h3 style="color: #d4921a; margin-bottom: 0.75rem;">🎒 Packing Tips</h3>
+                                <ul style="list-style: none; color: #a0c4ff;">
+                                    ${itinerary.packing_tips.map(tip => `
+                                        <li style="margin-bottom: 0.5rem;">
+                                            ✓ ${tip}
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="itinerary-result"><p style="color: #ff6666;">Error generating itinerary. Please try again.</p></div>`;
+            }
+        }
+
+        function planTrip(destinationId) {
+            document.getElementById('itinerary').scrollIntoView({ behavior: 'smooth' });
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-section="itinerary"]').classList.add('active');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('itinerary').classList.add('active');
+        }
+
+        // ==================== ECO SCORING ====================
+        async function getEcoScore() {
+            const destination = document.getElementById('eco-destination').value;
+            if (!destination) {
+                alert('Please select a destination');
+                return;
+            }
+
+            const resultDiv = document.getElementById('eco-result');
+            resultDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Calculating eco score...</p></div>';
+            resultDiv.style.display = 'block';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/eco/score/${destination}`);
+                const data = await response.json();
+
+                resultDiv.innerHTML = `
+                    <div class="itinerary-result">
+                        <h3 style="color: #d4921a; margin-bottom: 1.5rem;">Eco Score: ${destination}</h3>
+                        
+                        <div class="itinerary-meta">
+                            <div class="meta-item">
+                                <div class="meta-label">Overall Score</div>
+                                <div class="meta-value">${data.overall_score.toFixed(1)}/10</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Crowd Density</div>
+                                <div class="meta-value">${data.crowd_density.toUpperCase()}</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Sustainability</div>
+                                <div class="meta-value">${data.sustainability_rating.toUpperCase()}</div>
+                            </div>
+                            <div class="meta-item">
+                                <div class="meta-label">Best Months</div>
+                                <div class="meta-value">${data.best_months?.slice(0, 2).join(', ') || 'N/A'}</div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                            <div>
+                                <h4 style="color: #d4921a; margin-bottom: 1rem;">✓ Best to Visit</h4>
+                                <ul style="list-style: none; color: #a0c4ff;">
+                                    ${data.best_months?.map(month => `<li>📅 ${month}</li>`).join('') || '<li>N/A</li>'}
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 style="color: #c1440e; margin-bottom: 1rem;">✗ Avoid Months</h4>
+                                <ul style="list-style: none; color: #a0c4ff;">
+                                    ${data.avoid_months?.map(month => `<li>📅 ${month}</li>`).join('') || '<li>N/A</li>'}
+                                </ul>
+                            </div>
+                        </div>
+
+                        ${data.eco_tips?.length > 0 ? `
+                            <div class="eco-section" style="margin-top: 1.5rem;">
+                                <h4 style="margin-bottom: 0.75rem;">🌍 Eco-Friendly Tips</h4>
+                                <ul class="eco-tips-list">
+                                    ${data.eco_tips.map(tip => `<li>${tip}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+
+                        ${data.score_breakdown && Object.keys(data.score_breakdown).length > 0 ? `
+                            <div style="margin-top: 1.5rem; background: rgba(212, 146, 26, 0.1); padding: 1rem; border-radius: 4px;">
+                                <h4 style="color: #d4921a; margin-bottom: 1rem;">Score Breakdown</h4>
+                                ${Object.entries(data.score_breakdown).map(([key, value]) => `
+                                    <div style="margin-bottom: 0.75rem;">
+                                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
+                                            <span>${key.replace(/_/g, ' ').toUpperCase()}</span>
+                                            <span style="color: #d4921a; font-weight: bold;">${value}/10</span>
+                                        </div>
+                                        <div class="eco-bar">
+                                            <div class="eco-fill" style="width: ${(value / 10) * 100}%"></div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="itinerary-result"><p style="color: #ff6666;">Error getting eco score. Please try again.</p></div>`;
+            }
+        }
+
+        // ==================== API STATUS ====================
+        async function checkApiStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/api/health`);
+                const data = await response.json();
+                
+                const statusDiv = document.getElementById('api-status');
+                statusDiv.className = `api-status ${data.status}`;
+                statusDiv.textContent = `API: ${data.status.toUpperCase()} | ${data.destinations_indexed} destinations indexed`;
+            } catch (error) {
+                document.getElementById('api-status').className = 'api-status degraded';
+                document.getElementById('api-status').textContent = 'API: OFFLINE - Make sure backend is running on port 8000';
+            }
+        }
+
+        // Refresh status every 30 seconds
+        setInterval(checkApiStatus, 30000);
+    </script>
+</body>
+</html>

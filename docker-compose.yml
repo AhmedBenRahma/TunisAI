@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  tunisai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tunisai-app
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+      - ADMIN_KEY=${ADMIN_KEY:-your-secret-admin-key}
+      - MODEL_NAME=gpt-4o-mini
+      - EMBEDDING_MODEL=text-embedding-3-small
+      - CHUNK_SIZE=800
+      - CHUNK_OVERLAP=100
+      - MAX_RETRIEVED_DOCS=5
+      - LOG_LEVEL=INFO
+      - CORS_ORIGINS=["http://localhost:3000", "http://localhost:8000", "*"]
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+    networks:
+      - tunisai-network
+
+networks:
+  tunisai-network:
+    driver: bridge
